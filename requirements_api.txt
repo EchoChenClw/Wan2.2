@@ -1,0 +1,10 @@
+# FastAPI 服务器额外依赖
+fastapi>=0.104.1
+uvicorn[standard]>=0.24.0
+python-multipart>=0.0.6
+python-jose[cryptography]>=3.3.0
+
+# 如果原始requirements.txt不包含这些，请添加
+# torch>=2.4.0
+# pillow
+# pydantic
