@@ -20,8 +20,9 @@ from io import BytesIO
 
 import uvicorn
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form, BackgroundTasks
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from PIL import Image
 import torch
@@ -320,11 +321,23 @@ async def generate_video_async(task_id: str, request: VideoGenerationRequest, im
 
 @app.get("/")
 async def root():
-    """API根路径"""
+    """API根路径 - 返回Web界面"""
+    return HTMLResponse(open("web_interface.html", "r", encoding="utf-8").read())
+
+@app.get("/interface")
+async def web_interface():
+    """Web界面"""
+    return HTMLResponse(open("web_interface.html", "r", encoding="utf-8").read())
+
+@app.get("/api")
+async def api_info():
+    """API信息"""
     return {
         "message": "Wan2.2 Video Generation API",
         "version": "1.0.0",
-        "status": "running"
+        "status": "running",
+        "docs": "/docs",
+        "web_interface": "/"
     }
 
 @app.get("/health")
